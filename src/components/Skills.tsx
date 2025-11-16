@@ -118,19 +118,19 @@ const Skills = () => {
     <section
       id="habilidades"
       ref={sectionRef}
-      className="section-padding relative min-h-screen overflow-hidden bg-gradient-to-br from-orange-50 via-amber-50/30 to-yellow-50/20 dark:from-slate-900 dark:via-orange-950/20 dark:to-amber-950/10 z-0" // Adicionei z-0 aqui
+      className="section-padding relative min-h-screen overflow-hidden bg-gradient-to-br from-orange-50 via-amber-50/30 to-yellow-50/20 dark:from-slate-900 dark:via-orange-950/20 dark:to-amber-950/10"
     >
       {/* Background EXATAMENTE igual ao HeroRevamp */}
-      <div className="absolute inset-0 opacity-5 dark:opacity-10 z-0">
+      <div className="absolute inset-0 opacity-5 dark:opacity-10">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(0,0,0,0.15)_1px,transparent_0)] bg-[size:32px_32px] dark:bg-[radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.1)_1px,transparent_0)]"></div>
       </div>
 
       {/* Partículas flutuantes - EXATAMENTE igual ao HeroRevamp */}
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0">
         {[...Array(8)].map((_, i) => (
           <div
             key={i}
-            className="absolute w-2 h-2 bg-amber-500/20 rounded-full animate-float-slow z-0"
+            className="absolute w-2 h-2 bg-amber-500/20 rounded-full animate-float-slow"
             style={{
               left: `${15 + i * 12}%`,
               top: `${20 + i * 10}%`,
@@ -141,27 +141,34 @@ const Skills = () => {
         ))}
       </div>
       
-      <div className="container-custom relative z-1"> {/* Mudei para z-1 */}
-        {/* Header */}
+      <div className="container-custom relative">
+        {/* Header - ESTILO DO HERO */}
         <div
           className={`text-center mb-12 lg:mb-16 transition-all duration-1000 ${
             isVisible ? 'animate-fade-in-up opacity-100' : 'opacity-0 translate-y-8'
           }`}
         >
-          <div className="inline-flex items-center gap-2 mb-4 animate-bounce-gentle">
+          <div className="inline-flex items-center gap-3 mb-4 animate-bounce-gentle">
             <div className="w-2 h-2 bg-amber-500 rounded-full"></div>
             <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
             <div className="w-2 h-2 bg-red-500 rounded-full"></div>
           </div>
 
+          {/* TÍTULO NO ESTILO DO HERO */}
           <h2 className="text-5xl sm:text-7xl md:text-7xl lg:text-7xl font-bold mb-4 lg:mb-6 leading-tight">
-            <span className="bg-gradient-to-r from-slate-800 via-orange-600 to-slate-800 dark:from-white dark:via-amber-200 dark:to-white bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-slate-800 via-orange-600 to-slate-800 dark:from-white dark:via-amber-200 dark:to-white bg-[length:200%_auto] animate-gradient-x bg-clip-text text-transparent">
               {t('skills.title')}
             </span>
           </h2>
-          <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-3xl mx-auto leading-relaxed px-4">
-            {t('skills.subtitle')}
-          </p>
+
+          {/* SUBTÍTULO NO ESTILO DO HERO */}
+          <div className="flex justify-center items-center gap-4">
+            <div className="h-px w-8 bg-gradient-to-r from-amber-500 to-orange-500 rounded-full hidden sm:block"></div>
+            <p className="text-xl sm:text-2xl font-medium bg-gradient-to-r from-amber-600 via-orange-500 to-amber-600 dark:from-amber-400 dark:via-orange-400 dark:to-amber-400 bg-[length:200%_auto] animate-gradient-x bg-clip-text text-transparent tracking-wide">
+              {t('skills.subtitle')}
+            </p>
+            <div className="h-px w-8 bg-gradient-to-l from-amber-500 to-orange-500 rounded-full hidden sm:block"></div>
+          </div>
         </div>
 
         {/* Categories Tabs */}
@@ -200,7 +207,7 @@ const Skills = () => {
         </div>
 
         {/* Skills Cards */}
-        <div className="space-y-8 z-1"> {/* Adicionei z-1 aqui */}
+        <div className="space-y-8">
           {Object.entries(groupedSkills).map(([categoryKey, categorySkills], categoryIndex) => {
             const categoryInfo = categories[categoryKey as keyof typeof categories];
             const shouldShow = activeCategory === null || activeCategory === categoryKey;
@@ -209,7 +216,7 @@ const Skills = () => {
             return (
               <div
                 key={categoryKey}
-                className={`transition-all duration-700 ease-out z-1`} // Adicionei z-1 aqui
+                className={`transition-all duration-700 ease-out`}
                 style={{
                   opacity: shouldShow ? 1 : 0,
                   maxHeight: shouldShow ? '2000px' : '0',
@@ -235,14 +242,14 @@ const Skills = () => {
                 </div>
 
                 {/* Skills Grid */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4 z-1"> {/* Adicionei z-1 aqui */}
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
                   {categorySkills.map((skill, skillIndex) => {
                     const isAnimated = animatedSkills.has(skill.name);
                     
                     return (
                       <div
                         key={skill.name}
-                        className={`group relative overflow-hidden transition-all duration-700 ease-out hover:scale-105 hover:-translate-y-2 z-1`} // Adicionei z-1 aqui
+                        className={`group relative overflow-hidden transition-all duration-700 ease-out hover:scale-105 hover:-translate-y-2`}
                         style={{ 
                           transitionDelay: `${500 + categoryIndex * 50 + skillIndex * 80}ms`,
                           opacity: isAnimated ? 1 : 0,
@@ -250,23 +257,23 @@ const Skills = () => {
                         }}
                       >
                         {/* Card */}
-                        <div className="relative p-3 sm:p-4 bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm border border-amber-200/60 dark:border-amber-500/20 rounded-xl shadow-sm hover:shadow-lg transition-all duration-500 h-full z-1"> {/* Adicionei z-1 aqui */}
+                        <div className="relative p-3 sm:p-4 bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm border border-amber-200/60 dark:border-amber-500/20 rounded-xl shadow-sm hover:shadow-lg transition-all duration-500 h-full">
                           
                           {/* Animated Border on Hover */}
                           <div 
-                            className={`absolute inset-0 rounded-xl bg-gradient-to-r ${categoryInfo.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500 p-[1px] z-0`} // Mantive z-0 aqui
+                            className={`absolute inset-0 rounded-xl bg-gradient-to-r ${categoryInfo.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500 p-[1px]`}
                           >
                             <div className="w-full h-full bg-white dark:bg-slate-800 rounded-xl" />
                           </div>
 
                           {/* Content */}
-                          <div className="relative z-1 flex flex-col h-full"> {/* Mudei para z-1 */}
+                          <div className="relative flex flex-col h-full">
                             {/* Logo */}
                             <div className="flex justify-center mb-2 sm:mb-3">
                               <div className="relative group-hover:scale-110 transition-transform duration-500">
                                 {/* Glow effect */}
                                 <div 
-                                  className="absolute inset-0 rounded-lg blur-md opacity-0 group-hover:opacity-40 transition-all duration-500 z-0"
+                                  className="absolute inset-0 rounded-lg blur-md opacity-0 group-hover:opacity-40 transition-all duration-500"
                                   style={{ 
                                     backgroundColor: categoryInfo.color.includes('amber') ? '#f59e0b' : 
                                                    categoryInfo.color.includes('orange') ? '#f97316' :
@@ -274,7 +281,7 @@ const Skills = () => {
                                                    '#d97706'
                                   }}
                                 />
-                                <div className="relative p-2 bg-amber-100/60 dark:bg-amber-500/10 rounded-lg border border-amber-200/60 dark:border-amber-500/20 z-1">
+                                <div className="relative p-2 bg-amber-100/60 dark:bg-amber-500/10 rounded-lg border border-amber-200/60 dark:border-amber-500/20">
                                   <img 
                                     src={skill.logo} 
                                     alt={`${skill.name} logo`}
@@ -298,7 +305,7 @@ const Skills = () => {
                               <div className="relative h-1.5 bg-amber-200/60 dark:bg-amber-700/60 rounded-full overflow-hidden">
                                 {/* Progress Fill with Animation */}
                                 <div 
-                                  className="absolute top-0 left-0 h-full rounded-full transition-all duration-2000 ease-out z-1"
+                                  className="absolute top-0 left-0 h-full rounded-full transition-all duration-2000 ease-out"
                                   style={{
                                     width: isAnimated ? `${skill.level}%` : '0%',
                                     background: `linear-gradient(90deg, ${categoryInfo.color.includes('amber') ? '#f59e0b' : 
@@ -319,7 +326,7 @@ const Skills = () => {
                         </div>
 
                         {/* Floating element on hover */}
-                        <div className="absolute -top-1 -right-1 w-3 h-3 bg-gradient-to-r from-amber-500 to-orange-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 animate-ping-slow z-10" />
+                        <div className="absolute -top-1 -right-1 w-3 h-3 bg-gradient-to-r from-amber-500 to-orange-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 animate-ping-slow" />
                       </div>
                     );
                   })}
@@ -336,8 +343,9 @@ const Skills = () => {
           }`}
           style={{ transitionDelay: '1200ms' }}
         >
-          <div className="bg-white/60 dark:bg-slate-800/60 backdrop-blur-md rounded-2xl p-6 border border-amber-200/60 dark:border-amber-500/20 max-w-2xl mx-auto z-1">
+          <div className="bg-white/60 dark:bg-slate-800/60 backdrop-blur-md rounded-2xl p-6 border border-amber-200/60 dark:border-amber-500/20 max-w-2xl mx-auto">
             <div className="flex items-center justify-center gap-3 mb-3">
+              <Zap className="w-6 h-6 text-amber-600 dark:text-amber-400" />
               <h3 className="text-lg font-semibold text-slate-800 dark:text-slate-200">
                 Tecnologias em Constante Evolução
               </h3>

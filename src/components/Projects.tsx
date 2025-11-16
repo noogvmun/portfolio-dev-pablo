@@ -357,7 +357,7 @@ const Projects = ({ onDemoStateChange }: { onDemoStateChange?: (isOpen: boolean)
       </div>
 
       <div className="container-custom relative z-10">
-        {/* Header */}
+        {/* Header - ESTILO DO HERO */}
         <div
           ref={elementRef as React.RefObject<HTMLDivElement>}
           className={`text-center mb-12 lg:mb-16 transition-all duration-1000 ${
@@ -371,14 +371,21 @@ const Projects = ({ onDemoStateChange }: { onDemoStateChange?: (isOpen: boolean)
             <div className="w-2 h-2 bg-red-500 rounded-full"></div>
           </div>
           
+          {/* TÍTULO NO ESTILO DO HERO */}
           <h2 className="text-5xl sm:text-7xl md:text-7xl lg:text-7xl font-bold mb-4 lg:mb-6 leading-tight">
-            <span className="bg-gradient-to-r from-slate-800 via-orange-600 to-slate-800 dark:from-white dark:via-amber-200 dark:to-white bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-slate-800 via-orange-600 to-slate-800 dark:from-white dark:via-amber-200 dark:to-white bg-[length:200%_auto] animate-gradient-x bg-clip-text text-transparent">
               {t('projects.title')}
             </span>
           </h2>
-          <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-3xl mx-auto leading-relaxed px-4">
-            {t('projects.subtitle')}
-          </p>
+
+          {/* SUBTÍTULO NO ESTILO DO HERO */}
+          <div className="flex justify-center items-center gap-4">
+            <div className="h-px w-8 bg-gradient-to-r from-amber-500 to-orange-500 rounded-full hidden sm:block"></div>
+            <p className="text-xl sm:text-2xl font-medium bg-gradient-to-r from-amber-600 via-orange-500 to-amber-600 dark:from-amber-400 dark:via-orange-400 dark:to-amber-400 bg-[length:200%_auto] animate-gradient-x bg-clip-text text-transparent tracking-wide">
+              {t('projects.subtitle')}
+            </p>
+            <div className="h-px w-8 bg-gradient-to-l from-amber-500 to-orange-500 rounded-full hidden sm:block"></div>
+          </div>
         </div>
 
         {/* Projects Grid */}

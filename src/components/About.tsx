@@ -69,7 +69,7 @@ const About = () => {
             isVisible ? 'animate-fade-in-up' : 'opacity-0 translate-y-8'
           }`}
         >
-          {/* Header Section com Animação */}
+          {/* Header Section com Animação - ESTILO DO HERO */}
           <div className="text-center mb-12 lg:mb-16">
             <div className="inline-flex items-center gap-3 mb-4 animate-bounce-gentle">
               <div className="w-2 h-2 bg-amber-500 rounded-full"></div>
@@ -77,14 +77,21 @@ const About = () => {
               <div className="w-2 h-2 bg-red-500 rounded-full"></div>
             </div>
             
-            <h2 className="text-5xl sm:text-7xl md:text-7xl lg:text-7xl font-bold mb-4 lg:mb-6 leading-tight max-w-4xl mx-auto">
-              <span className="bg-gradient-to-r from-slate-800 via-orange-600 to-slate-800 dark:from-white dark:via-amber-200 dark:to-white bg-clip-text text-transparent">
+            {/* TÍTULO NO ESTILO DO HERO */}
+            <h2 className="text-5xl sm:text-7xl md:text-7xl lg:text-7xl font-bold mb-4 lg:mb-6 leading-tight">
+              <span className="bg-gradient-to-r from-slate-800 via-orange-600 to-slate-800 dark:from-white dark:via-amber-200 dark:to-white bg-[length:200%_auto] animate-gradient-x bg-clip-text text-transparent">
                 {t('about.title')}
               </span>
             </h2>
-            <p className="text-lg sm:text-xl lg:text-1xl text-slate-600 dark:text-slate-300 leading-relaxed font-light max-w-3xl mx-auto px-4">
-              {t('about.subtitle')}
-            </p>
+
+            {/* SUBTÍTULO NO ESTILO DO HERO */}
+            <div className="flex justify-center items-center gap-4 mb-8">
+              <div className="h-px w-8 bg-gradient-to-r from-amber-500 to-orange-500 rounded-full hidden sm:block"></div>
+              <p className="text-xl sm:text-2xl font-medium bg-gradient-to-r from-amber-600 via-orange-500 to-amber-600 dark:from-amber-400 dark:via-orange-400 dark:to-amber-400 bg-[length:200%_auto] animate-gradient-x bg-clip-text text-transparent tracking-wide">
+                {t('about.subtitle')}
+              </p>
+              <div className="h-px w-8 bg-gradient-to-l from-amber-500 to-orange-500 rounded-full hidden sm:block"></div>
+            </div>
           </div>
 
           {/* Main Content Grid */}
